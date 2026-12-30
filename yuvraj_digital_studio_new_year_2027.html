@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#210d32">
+  <meta name="description" content="Yuvraj Digital Studio — a little New Year magic, love and wishes for 2027.">
+  <title>Yuvraj Digital Studio | Hello 2027 💗</title>
+  <style>
+    :root {
+      --night: #170b27;
+      --plum: #351444;
+      --pink: #ff9fc9;
+      --rose: #ff70ad;
+      --lavender: #cdb4ff;
+      --gold: #ffe7b0;
+      --white: #fff8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 10%, #783d83a8 0, transparent 35%),
+        radial-gradient(ellipse at 90% 75%, #8c315d77 0, transparent 38%),
+        linear-gradient(145deg, #10091d 0%, var(--night) 45%, #321238 100%);
+    }
+    .sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .star {
+      position: absolute; color: #ffe9bc; opacity: .72;
+      animation: shimmer 3s ease-in-out infinite alternate;
+      text-shadow: 0 0 14px #ffe7b0;
+    }
+    .star:nth-child(1){left:8%;top:14%;font-size:18px}
+    .star:nth-child(2){left:87%;top:12%;font-size:27px;animation-delay:.8s}
+    .star:nth-child(3){left:14%;top:75%;font-size:24px;animation-delay:1.4s}
+    .star:nth-child(4){left:82%;top:80%;font-size:16px;animation-delay:2s}
+    .star:nth-child(5){left:51%;top:7%;font-size:13px;animation-delay:1s}
+    @keyframes shimmer { from {opacity:.25;transform:scale(.7) rotate(0)} to {opacity:1;transform:scale(1.2) rotate(25deg)} }
+    .page { position: relative; z-index: 1; width: min(100% - 32px, 760px); margin: 0 auto; padding: 28px 0 38px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 2px 24px; }
+    .brand { font-weight:800; letter-spacing:.3px; font-size:.98rem; }
+    .brand span { color:var(--pink); }
+    .pill { border:1px solid #ffffff30; border-radius:999px; padding:7px 12px; color:#f6d9f0; font-size:.72rem; letter-spacing:1.5px; }
+    .hero {
+      text-align:center; padding:clamp(30px,7vw,62px) clamp(20px,5vw,48px);
+      border:1px solid #ffffff2b; border-radius:32px;
+      background:linear-gradient(145deg,#ffffff1c,#ffffff08);
+      box-shadow:0 28px 90px #0006, inset 0 1px #ffffff20;
+      backdrop-filter:blur(15px);
+    }
+    .eyebrow { color:var(--gold); font-size:.72rem; font-weight:800; letter-spacing:4px; }
+    h1 { font-family:Georgia, "Times New Roman", serif; font-size:clamp(2.7rem,9vw,5.3rem); font-weight:500; line-height:.98; margin:20px 0 14px; }
+    h1 em { color:var(--pink); font-style:normal; text-shadow:0 0 28px #ff70ad55; }
+    .intro { max-width:520px; margin:0 auto; color:#f1e4f4; line-height:1.75; font-size:1rem; }
+    .year {
+      margin:24px 0 4px; font-size:clamp(4rem,17vw,7.4rem); font-weight:900; letter-spacing:5px; line-height:1;
+      color:transparent; background:linear-gradient(90deg,#ffe7b0,#ff9fc9,#d0baff); background-clip:text;
+      filter:drop-shadow(0 7px 18px #ff9fc933);
+    }
+    .subyear { color:#ddcce9; letter-spacing:3px; font-size:.68rem; font-weight:700; }
+    .section-title { font-family:Georgia,serif; font-weight:500; font-size:1.7rem; margin:0 0 8px; }
+    .countdown-wrap { margin-top:30px; padding:23px 16px 20px; border-radius:23px; background:#170b2770; border:1px solid #ffffff1e; }
+    .countdown-label { color:var(--gold); font-size:.72rem; font-weight:800; letter-spacing:2.5px; margin-bottom:16px; }
+    .timer { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; max-width:490px; margin:auto; }
+    .time-box { padding:13px 5px 10px; border-radius:15px; background:linear-gradient(150deg,#ffffff1b,#ffffff09); border:1px solid #ffffff1a; }
+    .number { display:block; font-size:clamp(1.45rem,6vw,2.25rem); font-weight:850; color:#fff2fa; font-variant-numeric:tabular-nums; }
+    .unit { display:block; color:#d8c1e6; font-size:.61rem; letter-spacing:1.5px; margin-top:3px; }
+    .divider { height:1px; width:90px; margin:26px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .wish-section { margin-top:20px; text-align:center; padding:30px clamp(18px,5vw,42px); border-radius:28px; border:1px solid #ffffff25; background:linear-gradient(135deg,#6b2a5a66,#41235f66); }
+    .wish-section p { color:#f0dfef; line-height:1.7; }
+    button {
+      border:0; border-radius:999px; padding:14px 23px; margin-top:12px; cursor:pointer;
+      color:#35132f; font-size:.95rem; font-weight:850;
+      background:linear-gradient(100deg,#ffe7b0,#ff9fc9 55%,#d7baff);
+      box-shadow:0 9px 28px #ff8fbd38; transition:transform .2s,filter .2s;
+    }
+    button:hover { transform:translateY(-2px); filter:brightness(1.06); }
+    button:focus-visible { outline:3px solid white; outline-offset:4px; }
+    #wish { min-height:58px; max-width:520px; margin:20px auto 0; color:#fff0f8; font-family:Georgia,serif; font-size:1.15rem; line-height:1.6; }
+    .signature { color:#d9c4e6; font-size:.86rem; margin-top:24px; }
+    .heart { color:var(--pink); }
+    footer { text-align:center; color:#bca8ca; font-size:.76rem; padding:23px 8px 0; }
+    .floaty { position:fixed; z-index:5; pointer-events:none; font-size:22px; animation:rise 2.6s ease-out forwards; }
+    @keyframes rise { to { transform:translateY(-190px) rotate(32deg) scale(.7); opacity:0; } }
+    @media (max-width:420px) {
+      .page { width:min(100% - 22px,760px); padding-top:17px; }
+      .hero { border-radius:25px; }
+      .timer { gap:6px; }
+      .time-box { border-radius:12px; }
+      .unit { letter-spacing:1px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="star">✦</span><span class="star">✧</span><span class="star">✦</span>
+    <span class="star">✧</span><span class="star">⋆</span>
+  </div>
+
+  <main class="page">
+    <header>
+      <div class="brand">✦ <span>Yuvraj</span> Digital Studio</div>
+      <div class="pill">NEW YEAR EDITION</div>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <div class="eyebrow">A LITTLE MAGIC FOR A FRESH START</div>
+      <h1 id="main-title">Make a wish,<br><em>feel the love.</em></h1>
+      <p class="intro">A new chapter is almost here. May it bring warm memories, kind hearts, beautiful surprises and a thousand little reasons to smile.</p>
+      <div class="year" aria-label="2027">2027</div>
+      <div class="subyear">NEW DREAMS · NEW MEMORIES · NEW BEGINNINGS</div>
+
+      <div class="countdown-wrap">
+        <div class="countdown-label" id="countdown-heading">COUNTING DOWN TO 2027</div>
+        <div class="timer" role="timer" aria-live="off" aria-label="Countdown to New Year 2027">
+          <div class="time-box"><span class="number" id="days">00</span><span class="unit">DAYS</span></div>
+          <div class="time-box"><span class="number" id="hours">00</span><span class="unit">HOURS</span></div>
+          <div class="time-box"><span class="number" id="minutes">00</span><span class="unit">MINUTES</span></div>
+          <div class="time-box"><span class="number" id="seconds">00</span><span class="unit">SECONDS</span></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="signature">Sending you warmth <span class="heart">♥</span> and a little stardust</div>
+    </section>
+
+    <section class="wish-section" aria-labelledby="wish-title">
+      <div class="eyebrow">A NOTE FROM THE HEART</div>
+      <h2 class="section-title" id="wish-title">A little wish for you 💌</h2>
+      <p>Tap below and let a sweet New Year message find you.</p>
+      <button id="wishButton" type="button">Open your little wish ✨</button>
+      <p id="wish" aria-live="polite">Your lovely surprise is waiting here…</p>
+    </section>
+
+    <footer>Created with <span class="heart">♥</span> by Yuvraj Digital Studio · Hello, 2027!</footer>
+  </main>
+
+  <script>
+    // Counts down to midnight at the start of 1 January 2027
+    // using the visitor's device local time.
+    const newYear = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const ids = ["days", "hours", "minutes", "seconds"];
+
+    function updateCountdown() {
+      const remaining = newYear - Date.now();
+      if (remaining <= 0) {
+        document.getElementById("countdown-heading").textContent = "HAPPY NEW YEAR 2027! ✨";
+        ids.forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      const values = [
+        Math.floor(remaining / 86400000),
+        Math.floor((remaining % 86400000) / 3600000),
+        Math.floor((remaining % 3600000) / 60000),
+        Math.floor((remaining % 60000) / 1000)
+      ];
+      ids.forEach((id, index) => {
+        document.getElementById(id).textContent = String(values[index]).padStart(2, "0");
+      });
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const wishes = [
+      "May your heart stay hopeful, your days feel lighter, and your dreams find their way to you. 💗",
+      "May 2027 bring you kind people, unforgettable memories, and reasons to smile every day. 🌷",
+      "Keep believing in the beautiful things ahead. Your next chapter can be wonderful. ✨",
+      "Wishing you peaceful mornings, happy moments, and love in all the little things. 💞",
+      "May every new beginning bring fresh courage, bright opportunities, and sweet surprises. 🌙",
+      "You are worthy of kindness, happiness, and a year full of beautiful possibilities. 💖"
+    ];
+    let previousWish = -1;
+    document.getElementById("wishButton").addEventListener("click", () => {
+      let index;
+      do { index = Math.floor(Math.random() * wishes.length); } while (wishes.length > 1 && index === previousWish);
+      previousWish = index;
+      document.getElementById("wish").textContent = wishes[index];
+      const symbols = ["💗", "✨", "🌸", "⭐", "💜"];
+      for (let i = 0; i < 15; i++) {
+        const item = document.createElement("span");
+        item.className = "floaty";
+        item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        item.style.left = (5 + Math.random() * 90) + "vw";
+        item.style.top = (65 + Math.random() * 25) + "vh";
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 2700);
+      }
+    });
+  </script>
+</body>
+</html>
